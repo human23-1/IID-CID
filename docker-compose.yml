@@ -1,0 +1,22 @@
+services:
+  bot:
+    build:
+      context: .
+      target: runtime
+    image: iid-cid-bot:latest
+    container_name: iid-cid-bot
+    env_file: .env
+    environment:
+      DATABASE_PATH: /app/data/bot.sqlite3
+    volumes:
+      - bot-data:/app/data          # banco SQLite persistente
+    restart: unless-stopped         # reinicia automaticamente (falhas e reboot do VPS)
+    stop_grace_period: 30s          # tempo para concluir pedidos em andamento (SIGTERM)
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  bot-data:
